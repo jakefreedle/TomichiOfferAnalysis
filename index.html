@@ -1,0 +1,977 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Offer Analysis — 10691 Tomichi Drive, Franktown</title>
+    <style>
+        * { margin: 0; padding: 0; box-sizing: border-box; }
+
+        body {
+            font-family: Georgia, 'Times New Roman', serif;
+            background: #f5f3ef;
+            color: #2c2c2c;
+            line-height: 1.7;
+        }
+
+        .container {
+            max-width: 980px;
+            margin: 0 auto;
+            background: white;
+            box-shadow: 0 4px 40px rgba(0,0,0,0.09);
+        }
+
+        /* Header */
+        .header {
+            background: linear-gradient(135deg, #1c2b1c 0%, #2d4a2d 100%);
+            color: white;
+            padding: 60px 55px 45px;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .header::after {
+            content: '';
+            position: absolute;
+            bottom: 0; left: 0; right: 0;
+            height: 4px;
+            background: linear-gradient(90deg, #c4a84a, #e8d080, #c4a84a);
+        }
+
+        .header-eyebrow {
+            font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
+            font-size: 11px;
+            font-weight: 700;
+            letter-spacing: 3px;
+            text-transform: uppercase;
+            color: #c4a84a;
+            margin-bottom: 16px;
+        }
+
+        .header h1 {
+            font-size: 34px;
+            font-weight: 400;
+            letter-spacing: -0.5px;
+            margin-bottom: 10px;
+            line-height: 1.2;
+        }
+
+        .header h1 strong { font-weight: 700; }
+
+        .header-sub {
+            font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
+            font-size: 15px;
+            color: rgba(255,255,255,0.7);
+            margin-top: 8px;
+        }
+
+        .header-meta {
+            display: flex;
+            gap: 25px;
+            margin-top: 22px;
+            flex-wrap: wrap;
+        }
+
+        .header-meta-item {
+            font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
+            font-size: 12px;
+            color: rgba(255,255,255,0.55);
+            letter-spacing: 0.5px;
+        }
+
+        .header-meta-item strong {
+            color: rgba(255,255,255,0.85);
+            font-weight: 600;
+        }
+
+        /* Subject stats bar */
+        .stats-bar {
+            background: #243824;
+            padding: 22px 55px;
+            display: grid;
+            grid-template-columns: repeat(6, 1fr);
+            gap: 15px;
+            border-bottom: 3px solid #c4a84a;
+        }
+
+        .stat { text-align: center; }
+
+        .stat-value {
+            font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
+            font-size: 18px;
+            font-weight: 800;
+            color: #d4e8c4;
+            line-height: 1;
+            margin-bottom: 4px;
+        }
+
+        .stat-label {
+            font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
+            font-size: 10px;
+            font-weight: 600;
+            text-transform: uppercase;
+            letter-spacing: 0.8px;
+            color: rgba(255,255,255,0.45);
+        }
+
+        /* Sections */
+        .section { padding: 48px 55px; border-bottom: 1px solid #ede9e2; }
+        .section-alt { background: #faf8f4; }
+
+        .section-eyebrow {
+            font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
+            font-size: 10px;
+            font-weight: 800;
+            letter-spacing: 3px;
+            text-transform: uppercase;
+            color: #8db87a;
+            margin-bottom: 10px;
+        }
+
+        .section h2 {
+            font-size: 25px;
+            font-weight: 400;
+            color: #1c2b1c;
+            margin-bottom: 20px;
+            line-height: 1.3;
+        }
+
+        .section h2 strong { font-weight: 700; }
+
+        .prose {
+            font-size: 16px;
+            color: #3d3d3d;
+            line-height: 1.85;
+            margin-bottom: 18px;
+        }
+
+        .prose:last-child { margin-bottom: 0; }
+        .prose strong { color: #1c2b1c; font-weight: 700; }
+
+        /* THE key callout — the price history */
+        .price-history-box {
+            background: linear-gradient(135deg, #1c2b1c 0%, #2d4a2d 100%);
+            border-radius: 14px;
+            padding: 32px 36px;
+            margin: 28px 0;
+            color: white;
+        }
+
+        .price-history-box .box-label {
+            font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
+            font-size: 10px;
+            font-weight: 800;
+            letter-spacing: 2px;
+            text-transform: uppercase;
+            color: #c4a84a;
+            margin-bottom: 10px;
+        }
+
+        .price-history-box h4 {
+            font-size: 18px;
+            font-weight: 400;
+            color: white;
+            margin-bottom: 22px;
+        }
+
+        .price-history-box h4 strong { font-weight: 700; }
+
+        .price-timeline {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            flex-wrap: wrap;
+            margin-bottom: 20px;
+        }
+
+        .price-step {
+            background: rgba(255,255,255,0.1);
+            border-radius: 10px;
+            padding: 14px 18px;
+            text-align: center;
+            flex: 1;
+            min-width: 110px;
+        }
+
+        .price-step-when {
+            font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
+            font-size: 10px;
+            font-weight: 700;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+            color: #c4a84a;
+            margin-bottom: 5px;
+        }
+
+        .price-step-price {
+            font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
+            font-size: 20px;
+            font-weight: 900;
+            color: white;
+            margin-bottom: 3px;
+        }
+
+        .price-step-note {
+            font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
+            font-size: 10px;
+            color: rgba(255,255,255,0.5);
+        }
+
+        .price-arrow {
+            font-size: 20px;
+            color: #c4a84a;
+            flex-shrink: 0;
+        }
+
+        .price-history-box p {
+            font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
+            font-size: 14px;
+            color: rgba(255,255,255,0.75);
+            line-height: 1.75;
+        }
+
+        /* Warning / alert boxes */
+        .warn-box {
+            background: #fdf6ec;
+            border-left: 4px solid #c4a84a;
+            border-radius: 0 8px 8px 0;
+            padding: 22px 26px;
+            margin: 22px 0;
+        }
+
+        .warn-box h4 {
+            font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
+            font-size: 12px;
+            font-weight: 800;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+            color: #7a5c1a;
+            margin-bottom: 8px;
+        }
+
+        .warn-box p {
+            font-size: 15px;
+            color: #5c4010;
+            line-height: 1.8;
+        }
+
+        .warn-box p strong { color: #4a3008; font-weight: 700; }
+
+        /* Green good box */
+        .good-box {
+            background: #f2f8ee;
+            border-left: 4px solid #5a9e42;
+            border-radius: 0 8px 8px 0;
+            padding: 22px 26px;
+            margin: 22px 0;
+        }
+
+        .good-box h4 {
+            font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
+            font-size: 12px;
+            font-weight: 800;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+            color: #2d6e1e;
+            margin-bottom: 8px;
+        }
+
+        .good-box p {
+            font-size: 15px;
+            color: #2a5c1a;
+            line-height: 1.8;
+        }
+
+        .good-box p strong { color: #1e4a10; font-weight: 700; }
+
+        /* Pull quote */
+        .pull-quote {
+            border-left: 4px solid #8db87a;
+            padding: 18px 26px;
+            background: #f4f8f1;
+            border-radius: 0 8px 8px 0;
+            margin: 24px 0;
+        }
+
+        .pull-quote p {
+            font-size: 17px;
+            font-style: italic;
+            color: #2d4a2d;
+            line-height: 1.75;
+        }
+
+        /* Comp table */
+        .comp-table {
+            width: 100%;
+            border-collapse: collapse;
+            margin: 22px 0;
+            font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
+            font-size: 13px;
+            border-radius: 10px;
+            overflow: hidden;
+            border: 1px solid #ddd8ce;
+        }
+
+        .comp-table thead { background: #1c2b1c; }
+
+        .comp-table th {
+            padding: 12px 13px;
+            text-align: left;
+            font-weight: 700;
+            color: #c4d9b4;
+            font-size: 11px;
+            text-transform: uppercase;
+            letter-spacing: 0.7px;
+            border-right: 1px solid rgba(255,255,255,0.08);
+        }
+
+        .comp-table th:last-child { border-right: none; }
+
+        .comp-table td {
+            padding: 12px 13px;
+            border-bottom: 1px solid #ede9e2;
+            border-right: 1px solid #f0ebe3;
+            color: #3d3d3d;
+            vertical-align: top;
+        }
+
+        .comp-table td:last-child { border-right: none; }
+        .comp-table tr:last-child td { border-bottom: none; }
+
+        .comp-table tr.subject-row { background: linear-gradient(90deg, #f0fce8, #e8f5e0); }
+        .comp-table tr.subject-row td { color: #1c2b1c; font-weight: 600; }
+        .comp-table tr.sold-row { background: #fafaf6; }
+        .comp-table tr.sitting-row { background: #fdf8f0; }
+        .comp-table tr:nth-child(even):not(.subject-row):not(.sold-row):not(.sitting-row) { background: #fcfaf7; }
+
+        .pill {
+            display: inline-block;
+            padding: 3px 9px;
+            border-radius: 20px;
+            font-size: 10px;
+            font-weight: 700;
+            text-transform: uppercase;
+            letter-spacing: 0.5px;
+            white-space: nowrap;
+        }
+
+        .pill-subject { background: #d4f0c4; color: #1e5010; border: 1px solid #8db87a; }
+        .pill-sold { background: #d1fae5; color: #065f46; }
+        .pill-active { background: #dbeafe; color: #1e40af; }
+        .pill-pending { background: #fef3c7; color: #92400e; }
+        .pill-sitting { background: #fee2e2; color: #991b1b; }
+
+        .zillow-link {
+            color: #1a5fa8;
+            text-decoration: none;
+            font-size: 11px;
+            font-weight: 600;
+            display: inline-block;
+            margin-top: 3px;
+        }
+
+        .zillow-link:hover { text-decoration: underline; }
+
+        /* DOM flag */
+        .dom-flag {
+            font-weight: 700;
+            color: #dc2626;
+        }
+
+        /* Offer range */
+        .offer-range {
+            background: linear-gradient(135deg, #1c2b1c 0%, #2d4a2d 100%);
+            border-radius: 16px;
+            padding: 38px 42px;
+            margin: 28px 0;
+            color: white;
+            text-align: center;
+        }
+
+        .offer-range-label {
+            font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
+            font-size: 11px;
+            font-weight: 700;
+            letter-spacing: 2px;
+            text-transform: uppercase;
+            color: #c4a84a;
+            margin-bottom: 10px;
+        }
+
+        .offer-tiers {
+            display: flex;
+            justify-content: center;
+            gap: 16px;
+            margin: 20px 0;
+            flex-wrap: wrap;
+        }
+
+        .offer-tier {
+            border-radius: 12px;
+            padding: 22px 28px;
+            flex: 1;
+            min-width: 160px;
+            max-width: 220px;
+            text-align: center;
+        }
+
+        .offer-tier.steal {
+            background: rgba(196, 168, 74, 0.2);
+            border: 2px solid #c4a84a;
+        }
+
+        .offer-tier.target {
+            background: rgba(141, 184, 122, 0.2);
+            border: 2px solid #8db87a;
+        }
+
+        .offer-tier.ceiling {
+            background: rgba(255,255,255,0.07);
+            border: 2px solid rgba(255,255,255,0.2);
+        }
+
+        .offer-tier-label {
+            font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
+            font-size: 10px;
+            font-weight: 800;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+            margin-bottom: 8px;
+        }
+
+        .offer-tier.steal .offer-tier-label { color: #c4a84a; }
+        .offer-tier.target .offer-tier-label { color: #8db87a; }
+        .offer-tier.ceiling .offer-tier-label { color: rgba(255,255,255,0.55); }
+
+        .offer-tier-price {
+            font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
+            font-size: 30px;
+            font-weight: 900;
+            color: white;
+            margin-bottom: 6px;
+            line-height: 1;
+        }
+
+        .offer-tier-desc {
+            font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
+            font-size: 12px;
+            color: rgba(255,255,255,0.6);
+            line-height: 1.5;
+        }
+
+        .offer-range-note {
+            font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
+            font-size: 13px;
+            color: rgba(255,255,255,0.6);
+            margin-top: 16px;
+            line-height: 1.6;
+        }
+
+        /* Strategy items */
+        .strategy-list { margin: 20px 0; }
+
+        .strategy-item {
+            display: flex;
+            gap: 18px;
+            padding: 18px 0;
+            border-bottom: 1px solid #ede9e2;
+        }
+
+        .strategy-item:last-child { border-bottom: none; }
+
+        .strategy-num {
+            width: 34px;
+            height: 34px;
+            background: #2d4a2d;
+            color: #c4d9b4;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
+            font-size: 14px;
+            font-weight: 800;
+            flex-shrink: 0;
+            margin-top: 2px;
+        }
+
+        .strategy-content h4 {
+            font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
+            font-size: 15px;
+            font-weight: 700;
+            color: #1c2b1c;
+            margin-bottom: 6px;
+        }
+
+        .strategy-content p {
+            font-size: 15px;
+            color: #5a5a5a;
+            line-height: 1.75;
+        }
+
+        /* Footer */
+        .footer {
+            background: linear-gradient(135deg, #1c2b1c 0%, #2d4a2d 100%);
+            color: white;
+            padding: 45px 55px;
+            text-align: center;
+        }
+
+        .footer h3 {
+            font-size: 20px;
+            font-weight: 400;
+            margin-bottom: 12px;
+        }
+
+        .footer p {
+            font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
+            font-size: 14px;
+            color: rgba(255,255,255,0.7);
+            line-height: 1.8;
+            margin-bottom: 10px;
+            max-width: 600px;
+            margin-left: auto;
+            margin-right: auto;
+        }
+
+        .footer-sig {
+            margin-top: 28px;
+            padding-top: 28px;
+            border-top: 1px solid rgba(255,255,255,0.15);
+        }
+
+        .footer-name {
+            font-size: 16px;
+            font-weight: 700;
+            color: white;
+            margin-bottom: 4px;
+        }
+
+        .footer-contact {
+            font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
+            font-size: 13px;
+            color: rgba(255,255,255,0.5);
+        }
+
+        @media (max-width: 700px) {
+            .section { padding: 35px 26px; }
+            .header { padding: 40px 26px 35px; }
+            .stats-bar { grid-template-columns: repeat(3, 1fr); padding: 18px 26px; }
+            .footer { padding: 35px 26px; }
+            .offer-tiers { flex-direction: column; align-items: center; }
+            .offer-tier { max-width: 100%; width: 100%; }
+        }
+    </style>
+</head>
+<body>
+<div class="container">
+
+    <!-- Header -->
+    <div class="header">
+        <div class="header-eyebrow">Buyer Offer Analysis — Confidential</div>
+        <h1><strong>10691 Tomichi Drive</strong><br>Franktown, CO 80116</h1>
+        <div class="header-sub">Prepared by Jake Freedle &nbsp;·&nbsp; Freedle and Associates</div>
+        <div class="header-meta">
+            <div class="header-meta-item"><strong>Listed:</strong> $899,900</div>
+            <div class="header-meta-item"><strong>Actual Market Exposure:</strong> Since Oct. 2025</div>
+            <div class="header-meta-item"><strong>Prior List Prices:</strong> $1,000,000 → $950,000 → $899,900</div>
+            <div class="header-meta-item"><strong>Date:</strong> May 2026</div>
+        </div>
+    </div>
+
+    <!-- Stats bar -->
+    <div class="stats-bar">
+        <div class="stat">
+            <div class="stat-value">$899,900</div>
+            <div class="stat-label">Current List</div>
+        </div>
+        <div class="stat">
+            <div class="stat-value">4 / 4</div>
+            <div class="stat-label">Bed / Bath</div>
+        </div>
+        <div class="stat">
+            <div class="stat-value">3,328 SF</div>
+            <div class="stat-label">All Above Grade</div>
+        </div>
+        <div class="stat">
+            <div class="stat-value">7.07 ac</div>
+            <div class="stat-label">Lot Size</div>
+        </div>
+        <div class="stat">
+            <div class="stat-value">4-Car</div>
+            <div class="stat-label">Garage</div>
+        </div>
+        <div class="stat">
+            <div class="stat-value">7+ mo</div>
+            <div class="stat-label">True Exposure</div>
+        </div>
+    </div>
+
+    <!-- The real story -->
+    <div class="section">
+        <div class="section-eyebrow">What the MLS Isn't Telling You</div>
+        <h2>This Home Has Been Trying to Sell<br><strong>Since Last October.</strong></h2>
+
+        <p class="prose">The MLS shows 6 days on market. That number is misleading. This property has been on and off the market since October 2025 — that's more than 7 months of real market exposure. Sellers relist to reset the DOM clock, but buyers and their agents can see the price history, and it tells a very different story.</p>
+
+        <div class="price-history-box">
+            <div class="box-label">The Price History Nobody Is Advertising</div>
+            <h4>Three price points. Seven-plus months. <strong>Zero accepted offers.</strong></h4>
+            <div class="price-timeline">
+                <div class="price-step">
+                    <div class="price-step-when">Oct. 2025</div>
+                    <div class="price-step-price">$1,000,000</div>
+                    <div class="price-step-note">Original list price</div>
+                </div>
+                <div class="price-arrow">→</div>
+                <div class="price-step">
+                    <div class="price-step-when">Later 2025</div>
+                    <div class="price-step-price">$950,000</div>
+                    <div class="price-step-note">First reduction</div>
+                </div>
+                <div class="price-arrow">→</div>
+                <div class="price-step">
+                    <div class="price-step-when">Current</div>
+                    <div class="price-step-price">$899,900</div>
+                    <div class="price-step-note">Second reduction</div>
+                </div>
+                <div class="price-arrow">→</div>
+                <div class="price-step">
+                    <div class="price-step-when">Still active</div>
+                    <div class="price-step-price">No deal</div>
+                    <div class="price-step-note">7+ months in</div>
+                </div>
+            </div>
+            <p>A seller who started at $1,000,000 and is now at $899,900 has already conceded $100,000. The market has been telling them something for seven months. The question is whether they've internalized it yet — and how motivated they are to finally close.</p>
+        </div>
+
+        <p class="prose">This is important context for your offer strategy. A seller who has been on the market since October, dropped their price twice, and is now watching spring competition heat up around them is in a very different psychological position than a seller who listed last week at full confidence. Their patience is likely running thin. Their motivation to close is likely growing. That is leverage.</p>
+    </div>
+
+    <!-- What the listing says vs. what's real -->
+    <div class="section section-alt">
+        <div class="section-eyebrow">Property Assessment</div>
+        <h2>What Works For You — <strong>And What the Listing Glosses Over</strong></h2>
+
+        <p class="prose">Let's be honest about what you're buying. The listing description does a lot of heavy lifting. Words like "beautifully updated," "stunning," and "luxury" appear throughout. In reality, this home is well-built and has excellent bones — but it is thoroughly dated. Think 1999 preserved in amber. Every surface, every finish, every fixture reflects the era it was built in and has been maintained rather than updated. That's not disqualifying — it's an opportunity — but it matters for pricing.</p>
+
+        <div class="good-box">
+            <h4>✅ Genuine Strengths</h4>
+            <p><strong>7.07 acres</strong> — Larger than almost every comp in this set, most of which sit on 5 acres. Extra acreage has real value. <strong>4-car garage</strong> — A significant differentiator in the Franktown market where buyers want space for vehicles, equipment, and toys. <strong>All 3,328 SF above grade</strong> — No basement SF padding the number. What you see is real, livable, above-ground space. <strong>Good bones throughout</strong> — Structurally sound, well-maintained, no deferred maintenance red flags. The cost to update is cosmetic, not structural. <strong>Mountain views, Ponderosa pines, wildlife</strong> — The setting is genuinely excellent and will appeal to the right buyer emotionally.</p>
+        </div>
+
+        <div class="warn-box">
+            <h4>⚠️ What Needs to Be Priced In</h4>
+            <p>Every comparable sale that achieved a premium in this market was described as remodeled, updated, or move-in ready. This home is not. A buyer coming in behind you at inspection will price the kitchen, bathrooms, flooring, lighting, and fixtures as a full remodel project — easily <strong>$75,000 to $150,000</strong> depending on scope and finish level. That delta is what your offer needs to reflect. You're not being punished for buying a dated home — you're being smart about what it actually costs to bring it to where these comps are.</p>
+        </div>
+    </div>
+
+    <!-- The comp picture -->
+    <div class="section">
+        <div class="section-eyebrow">Comparable Market Analysis</div>
+        <h2>What Is <strong>Actually Happening</strong> In This Market</h2>
+
+        <p class="prose">The $900k–$1M range in the Franktown/Elizabeth acreage market is soft right now. Multiple listings in that band have been sitting for months and reducing. The homes that have actually closed did so either because they were priced right from the start, had exceptional features, or took significant reductions after long market exposure. Here's the full picture.</p>
+
+        <table class="comp-table">
+            <thead>
+                <tr>
+                    <th>Address</th>
+                    <th>Status</th>
+                    <th>Price</th>
+                    <th>Bd/Ba</th>
+                    <th>SF</th>
+                    <th>Acres</th>
+                    <th>DOM</th>
+                    <th>Notes</th>
+                </tr>
+            </thead>
+            <tbody>
+                <tr class="subject-row">
+                    <td>
+                        <strong>10691 Tomichi Dr</strong><br>
+                        <span style="font-size:11px;color:#2d6e1e;font-weight:700;">SUBJECT</span><br>
+                        <a href="https://www.zillow.com/homedetails/10691-Tomichi-Dr-Franktown-CO-80116/13496268_zpid/" class="zillow-link" target="_blank">Zillow ↗</a>
+                    </td>
+                    <td><span class="pill pill-subject">Subject</span></td>
+                    <td>$899,900</td>
+                    <td>4 / 4</td>
+                    <td>3,328</td>
+                    <td>7.07</td>
+                    <td><span class="dom-flag">7 mo*</span></td>
+                    <td style="font-size:12px;">*True exposure since Oct. '25. Dated throughout, good bones, 4-car garage, all above grade. Was $1M → $950k → $899,900.</td>
+                </tr>
+                <tr class="sold-row">
+                    <td>
+                        575 Heritage Trail<br>
+                        <a href="https://www.zillow.com/homedetails/575-Heritage-Trl-Elizabeth-CO-80107/198657416_zpid/" class="zillow-link" target="_blank">Zillow ↗</a>
+                    </td>
+                    <td><span class="pill pill-sold">Closed $1.175M</span></td>
+                    <td>$1,175,000</td>
+                    <td>5 / 5</td>
+                    <td>4,247</td>
+                    <td>5.17</td>
+                    <td>5</td>
+                    <td style="font-size:12px;">Full price, 5 days. 2,160 SF workshop for RV/boat storage was the differentiator. Luxury finishes throughout. Not a comparable to a dated home.</td>
+                </tr>
+                <tr class="sold-row">
+                    <td>
+                        229 High Meadows Loop<br>
+                        <a href="https://www.zillow.com/homedetails/229-High-Meadows-Loop-Elizabeth-CO-80107/198659422_zpid/" class="zillow-link" target="_blank">Zillow ↗</a>
+                    </td>
+                    <td><span class="pill pill-sold">Closed $1.125M</span></td>
+                    <td>$1,125,000</td>
+                    <td>4 / 4</td>
+                    <td>4,068</td>
+                    <td>5.12</td>
+                    <td>46</td>
+                    <td style="font-size:12px;">Reduced $74k from $1.199M. Ranch with walkout, quartz counters, gourmet kitchen — genuinely updated. More SF, similar acreage.</td>
+                </tr>
+                <tr class="sitting-row">
+                    <td>
+                        9805 Deerfield Rd<br>
+                        <a href="https://www.zillow.com/homedetails/9805-Deerfield-Rd-Franktown-CO-80116/13496152_zpid/" class="zillow-link" target="_blank">Zillow ↗</a>
+                    </td>
+                    <td><span class="pill pill-sitting">Active 48d</span></td>
+                    <td>$1,050,000</td>
+                    <td>5 / 3</td>
+                    <td>3,773</td>
+                    <td>5.99</td>
+                    <td>48</td>
+                    <td style="font-size:12px;">Already reduced from $1.1M. Sitting at 48 days. Remodeled, better condition than subject — and still not selling at $1.05M.</td>
+                </tr>
+                <tr class="sitting-row">
+                    <td>
+                        33280 Wyndham Circle<br>
+                        <a href="https://www.zillow.com/homedetails/33280-Wyndham-Cir-Elizabeth-CO-80107/198686834_zpid/" class="zillow-link" target="_blank">Zillow ↗</a>
+                    </td>
+                    <td><span class="pill pill-sitting">Active 69d</span></td>
+                    <td>$970,000</td>
+                    <td>4 / 3</td>
+                    <td>3,323</td>
+                    <td>5.02</td>
+                    <td>69</td>
+                    <td style="font-size:12px;">Reduced from $1.045M. 69 days, still sitting. Updated ranch with custom bar. More finished SF. At $970k, still no buyer.</td>
+                </tr>
+                <tr class="sitting-row">
+                    <td>
+                        10445 Empire Drive<br>
+                        <a href="https://www.zillow.com/homedetails/10445-Empire-Dr-Franktown-CO-80116/13496210_zpid/" class="zillow-link" target="_blank">Zillow ↗</a>
+                    </td>
+                    <td><span class="pill pill-sitting">Active 56d</span></td>
+                    <td>$949,900</td>
+                    <td>4 / 3</td>
+                    <td>3,022</td>
+                    <td>5.12</td>
+                    <td>56</td>
+                    <td style="font-size:12px;">Reduced from $997k. Remodeled — quartz, hardwood, spa bath. Less SF and acreage than subject but better updated. Sitting 56 days.</td>
+                </tr>
+                <tr class="sold-row">
+                    <td>
+                        9142 Warriors Mark Dr<br>
+                        <a href="https://www.zillow.com/homedetails/9142-Warriors-Mark-Dr-Franktown-CO-80116/13496298_zpid/" class="zillow-link" target="_blank">Zillow ↗</a>
+                    </td>
+                    <td><span class="pill pill-sold">Closed $930k</span></td>
+                    <td>$930,000</td>
+                    <td>3 / 3</td>
+                    <td>3,246</td>
+                    <td>5.59</td>
+                    <td>113</td>
+                    <td style="font-size:12px;">Sat 113 days, reduced $45k from $975k. Custom finishes, stone fireplace, updated throughout. Fewer beds, similar SF — and still needed a big discount to close.</td>
+                </tr>
+                <tr class="sold-row">
+                    <td>
+                        758 Stage Run Trail<br>
+                        <a href="https://www.zillow.com/homedetails/758-Stage-Run-Trl-Elizabeth-CO-80107/198668890_zpid/" class="zillow-link" target="_blank">Zillow ↗</a>
+                    </td>
+                    <td><span class="pill pill-sold">Closed $919k</span></td>
+                    <td>$919,000</td>
+                    <td>4 / 4</td>
+                    <td>4,080</td>
+                    <td>9.84</td>
+                    <td>52</td>
+                    <td style="font-size:12px;">Reduced $80k from $999k. Nearly 10 acres, more SF, updated. The extra acreage and condition justified $919k — and it still needed that $80k cut.</td>
+                </tr>
+                <tr>
+                    <td>
+                        811 Nob Hill Trail<br>
+                        <a href="https://www.zillow.com/homedetails/811-Nob-Hill-Trl-Franktown-CO-80116/13496354_zpid/" class="zillow-link" target="_blank">Zillow ↗</a>
+                    </td>
+                    <td><span class="pill pill-active">Active 27d</span></td>
+                    <td>$850,000</td>
+                    <td>5 / 3</td>
+                    <td>3,494</td>
+                    <td>5.13</td>
+                    <td>27</td>
+                    <td style="font-size:12px;">As-is, sold as-is explicitly. Solar, natural gas. Watching this one — it will be a signal for where motivated sellers land.</td>
+                </tr>
+                <tr class="sold-row">
+                    <td>
+                        191 Rocky Cliff Rd<br>
+                        <a href="https://www.zillow.com/homedetails/191-Rocky-Cliff-Rd-Elizabeth-CO-80107/198659352_zpid/" class="zillow-link" target="_blank">Zillow ↗</a>
+                    </td>
+                    <td><span class="pill pill-sold">Closed $870k</span></td>
+                    <td>$870,000</td>
+                    <td>3 / 3</td>
+                    <td>3,282</td>
+                    <td>8.0</td>
+                    <td>4</td>
+                    <td style="font-size:12px;">Near full price, 4 days. Engineered floors, updated baths, heated floors — genuinely move-in ready. 8 acres. Fast sale = right price + right condition.</td>
+                </tr>
+                <tr>
+                    <td>
+                        720 N Bluff Drive (current)<br>
+                        <a href="https://www.zillow.com/homedetails/720-N-Bluff-Dr-Franktown-CO-80116/13496402_zpid/" class="zillow-link" target="_blank">Zillow ↗</a>
+                    </td>
+                    <td><span class="pill pill-active">Active 4d</span></td>
+                    <td>$795,000</td>
+                    <td>3 / 3</td>
+                    <td>3,016</td>
+                    <td>5.11</td>
+                    <td>4</td>
+                    <td style="font-size:12px;">Same address as the sold below. Freshly relisted. Watch this one closely.</td>
+                </tr>
+                <tr class="sold-row">
+                    <td>
+                        720 N Bluff Drive (prior)<br>
+                        <a href="https://www.zillow.com/homedetails/720-N-Bluff-Dr-Franktown-CO-80116/13496402_zpid/" class="zillow-link" target="_blank">Zillow ↗</a>
+                    </td>
+                    <td><span class="pill pill-sold">Closed $730k</span></td>
+                    <td>$730,000</td>
+                    <td>3 / 3</td>
+                    <td>3,016</td>
+                    <td>5.11</td>
+                    <td>236</td>
+                    <td style="font-size:12px;"><strong>The cautionary tale.</strong> Listed at $899k, sat 236 days, closed at $730k. A $169,000 reduction to find a buyer. Berm house is unique, but the message is clear: overpriced acreage homes in this market bleed.</td>
+                </tr>
+                <tr class="sold-row">
+                    <td>
+                        31203 Longhorn Circle<br>
+                        <a href="https://www.zillow.com/homedetails/31203-Longhorn-Cir-Elizabeth-CO-80107/198676234_zpid/" class="zillow-link" target="_blank">Zillow ↗</a>
+                    </td>
+                    <td><span class="pill pill-sold">Closed $760k</span></td>
+                    <td>$760,000</td>
+                    <td>3 / 2</td>
+                    <td>3,842</td>
+                    <td>13.09</td>
+                    <td>40</td>
+                    <td style="font-size:12px;">13 acres, unfinished basement, main level only finished. Views, Pikes Peak. Even with massive acreage, closed at $760k with work remaining.</td>
+                </tr>
+                <tr>
+                    <td>
+                        591 Nob Hill Trail<br>
+                        <a href="https://www.zillow.com/homedetails/591-Nob-Hill-Trl-Franktown-CO-80116/13496360_zpid/" class="zillow-link" target="_blank">Zillow ↗</a>
+                    </td>
+                    <td><span class="pill pill-pending">Pending</span></td>
+                    <td>$725,000</td>
+                    <td>4 / 3</td>
+                    <td>3,386</td>
+                    <td>4.59</td>
+                    <td>4</td>
+                    <td style="font-size:12px;">Went pending in 4 days at $725k. Needs work, listed as a renovation opportunity. Fast absorption at the right price point for condition.</td>
+                </tr>
+            </tbody>
+        </table>
+
+        <div class="warn-box">
+            <h4>📌 The Pattern That Matters Most</h4>
+            <p>Every home in this comp set that was updated and move-in ready either sold quickly near list price, or needed a modest reduction. Every home that was dated, as-is, or overpriced sat for months and required a substantial reduction to close. <strong>720 N Bluff Drive sat 236 days and took a $169,000 haircut.</strong> Warriors Mark needed 113 days and a $45,000 cut. The market has been consistent about what it will and won't pay for dated condition at this price point. Your offer should reflect that math.</p>
+        </div>
+    </div>
+
+    <!-- The offer -->
+    <div class="section section-alt">
+        <div class="section-eyebrow">Recommended Offer Strategy</div>
+        <h2>Where to Come In — <strong>And Why</strong></h2>
+
+        <p class="prose">Here is how I'd frame your offer strategy based on everything above. The seller has already moved $100,000 from their starting price and has been sitting on this property for over seven months. They are not in the same position they were last October. At the same time, the property has genuine value — the acreage, the 4-car garage, and the all-above-grade SF are real differentiators that the market recognizes.</p>
+
+        <p class="prose">The condition discount is the key variable. Homes that have been updated are closing in the $870k–$930k range. This home needs a full cosmetic renovation to reach that standard. Budget $100k–$150k conservatively to get there. That cost needs to be reflected in your offer price.</p>
+
+        <div class="offer-range">
+            <div class="offer-range-label">Your Offer Range — Buyer Strategy</div>
+            <div class="offer-tiers">
+                <div class="offer-tier steal">
+                    <div class="offer-tier-label">🎯 If You Get This</div>
+                    <div class="offer-tier-price">$800,000</div>
+                    <div class="offer-tier-desc">A steal. Fully justified by condition and comp data. Start here if you want to test their resolve. They've been sitting 7+ months — some sellers here.</div>
+                </div>
+                <div class="offer-tier target">
+                    <div class="offer-tier-label">✅ Target — Most Likely to Close</div>
+                    <div class="offer-tier-price">$825,000</div>
+                    <div class="offer-tier-desc">Well-supported by comps with condition discount applied. Gives the seller a number they can justify accepting after 7 months without feeling robbed.</div>
+                </div>
+                <div class="offer-tier ceiling">
+                    <div class="offer-tier-label">⬆️ Ceiling — If Needed</div>
+                    <div class="offer-tier-price">$850,000</div>
+                    <div class="offer-tier-desc">Still a fair deal. Use this as your walk-away limit or if you need to counter after a rejection. Leaves room for a reasonable update budget.</div>
+                </div>
+            </div>
+            <div class="offer-range-note">All three tiers represent fair, defensible offers backed by comparable sales data. The spread between $800k and $850k is $50,000 — real money, but not the difference between a good deal and a bad one at this price point given what renovation will cost.</div>
+        </div>
+    </div>
+
+    <!-- Negotiation strategy -->
+    <div class="section">
+        <div class="section-eyebrow">Negotiation Approach</div>
+        <h2>How to Play This <strong>Without Insulting Them</strong></h2>
+
+        <p class="prose">You're patient. That's your biggest asset. Here's how I'd approach the conversation.</p>
+
+        <div class="strategy-list">
+            <div class="strategy-item">
+                <div class="strategy-num">1</div>
+                <div class="strategy-content">
+                    <h4>Lead With What You Love About the Property</h4>
+                    <p>The acreage, the setting, the 4-car garage, the privacy — these are real. Acknowledge them. A seller who has been sitting for 7 months needs to feel like the buyer genuinely wants the property, not just wants a deal. Set that tone before the number.</p>
+                </div>
+            </div>
+            <div class="strategy-item">
+                <div class="strategy-num">2</div>
+                <div class="strategy-content">
+                    <h4>Let the Comps Do the Work, Not Your Opinion</h4>
+                    <p>Don't say "the house is dated." Say "the homes that have closed in this range — Warriors Mark, Rocky Cliff, Stage Run Trail — all had full kitchen and bath updates. To bring this property to that standard is a $100k–$150k project, which we've accounted for in our offer." Evidence, not judgment.</p>
+                </div>
+            </div>
+            <div class="strategy-item">
+                <div class="strategy-num">3</div>
+                <div class="strategy-content">
+                    <h4>Start at $800k — Clean, Simple Terms</h4>
+                    <p>Open at $800,000 with a strong earnest money deposit, flexible closing timeline, and no unnecessary contingencies beyond inspection and financing. A clean offer at a lower price often gets more traction than a messy offer at a higher one. Give them something easy to say yes to.</p>
+                </div>
+            </div>
+            <div class="strategy-item">
+                <div class="strategy-num">4</div>
+                <div class="strategy-content">
+                    <h4>Be Prepared to Move to $825k After the First Counter</h4>
+                    <p>If they counter at $875k or above, come back at $825k with a firm but respectful "this is where the market data lands us given the condition." If they counter at $850k–$860k, that's a deal worth having. Don't leave the table over $25k on a property you believe in.</p>
+                </div>
+            </div>
+            <div class="strategy-item">
+                <div class="strategy-num">5</div>
+                <div class="strategy-content">
+                    <h4>Use the Inspection Strategically</h4>
+                    <p>Even on a home with good bones, a thorough inspection on a house this age will find items. Don't use the inspection to re-trade aggressively — that poisons the well. But if something material comes up, you have the right to address it. Going in with realistic expectations means the inspection is a data-gathering exercise, not a second negotiation.</p>
+                </div>
+            </div>
+        </div>
+
+        <div class="pull-quote">
+            <p>"You're patient and the data is on your side. Seven months on the market, $100k in price reductions, a dated interior, and active competition from updated homes that are also sitting — that's a motivated seller who just needs the right buyer to give them a clean path to the exit."</p>
+        </div>
+    </div>
+
+    <!-- Footer -->
+    <div class="footer">
+        <h3>Let's Talk Through the Numbers</h3>
+        <p>This is your decision and I'll support whatever approach feels right to you. But the data strongly supports coming in below $850k — this seller has shown they'll move on price, and the condition of the home backs up the discount. I think there's a real deal to be had here.</p>
+        <p>Call me when you're ready to pull the trigger and we'll put together an offer together.</p>
+        <div class="footer-sig">
+            <div class="footer-name">Jake Freedle</div>
+            <div class="footer-contact">Freedle and Associates &nbsp;·&nbsp; 720.934.6583 &nbsp;·&nbsp; jake@gofreedle.com &nbsp;·&nbsp; gofreedle.com</div>
+        </div>
+    </div>
+
+</div>
+</body>
+</html>
